@@ -32,3 +32,13 @@ python3 -m sceneledger --db data/catalog.sqlite serve
 Use `--snapshot` to select a prior capture. Pass `next_cursor` back with the original query parameters and limit. Across new publications, a cursor continues to read the snapshot that issued it. Save the result's `receipt` object as JSON and pass it to `python3 -m sceneledger replay receipt.json`. To compare entire result sets, save a receipt from each snapshot for the same filter and run `python3 -m sceneledger diff before.json after.json`. The observed June versus June–July comparison added 16 scenes to the local result set, with zero removals and zero changed revisions.
 
 The optional MCP server exposes `search_scenes`, `replay_receipt` and `diff_results` over stdio. Read the active manifest at `scene://catalog/active`, a pinned manifest at `scene://snapshot/{snapshot}/manifest`, and item evidence at `scene://snapshot/{snapshot}/item/{collection}/{item_id}`. Evidence resolves the raw page hash and verifies the canonical revision before returning the footprint.
+
+## Verify and benchmark
+
+Run the benchmark after the two captures above. This uses the active catalog snapshot, creates synthetic comparison catalogs in a temporary directory and never downloads imagery.
+
+```sh
+python3 -m benchmark.run --db data/catalog.sqlite --output artifacts/benchmark.json --mcp
+```
+
+The measured 30-scene Earth Search cohort and the 1,000- and 4,000-scene synthetic cohorts produced no ordered-result disagreements with the independent rectangle oracle. An explicit hole fixture demonstrated the false positive that exact footprint refinement removed. [Methods and measurements](docs/benchmark/README.md)
