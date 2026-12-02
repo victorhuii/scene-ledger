@@ -31,6 +31,8 @@ The search path validates nonempty GeoJSON Polygon or MultiPolygon inputs, finit
 
 Cursor signatures bind the normalized query, page size, strategy, chosen snapshot and last returned acquisition/collection/item key. A cursor is tied to its local catalog. A receipt is portable to a catalog with the same snapshot and contains a SHA-256 of the exact page plus its boundaries. The receipt hash is re-computed by replay; it is not a digital signature. Diffs validate both receipts and compare every matched item on each snapshot for the same filter, even if the original page sizes differed. Local absence must not be presented as provider deletion.
 
+The reader verifies each stored manifest against its snapshot ID. Replay checks the canonical JSON digest of the supplied receipt before rebuilding the page. Item evidence compares the stored projection, including its footprint and source URL, with the feature identified in the hashed provider page. These checks detect local inconsistencies. The operating system remains the trust boundary for anyone with catalog write access.
+
 ## Verification boundaries
 
 The benchmark runs exact R-tree refinement, scan plus exact refinement, and envelope-only search with the same temporal and cloud predicates and stable sort. Independent Python rectangle/polygon comparison checks ordered keys and revisions without GEOS. Hand-specified hole, edge-touch and disjoint cases cover targeted behavior outside the regular rectangular benchmark windows. Original Earth Search captures are small, so larger latency and page-isolation measurements use seeded synthetic rectangles. [Benchmark](docs/benchmark/README.md)

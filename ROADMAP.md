@@ -18,6 +18,6 @@
 - [x] Phase 3: evaluation.
 - [x] Phase 4: demo. [Actual capture replay, benchmark and screenshots](demo/README.md).
 - [x] Phase 5: deploy. [Verified Pages deployment, offline CI and clean wheel](DEPLOYMENT.md).
-- [ ] Phase 6: audit.
+- [ ] Phase 6: audit. Verified receipt, manifest and projected item integrity with regression tests.
 - [ ] Phase 7: documentation.
 - [ ] Phase 8: interview preparation.

@@ -105,6 +105,8 @@ def snapshot_manifest(db, snapshot=None):
     row = db.execute("SELECT manifest FROM snapshots WHERE id=?", (snapshot,)).fetchone()
     if row is None:
         raise SceneError("snapshot unavailable")
+    if sha(row[0].encode()) != snapshot:
+        raise SceneError("snapshot manifest hash does not verify")
     return {"snapshot": snapshot, **json.loads(row[0])}
 
 

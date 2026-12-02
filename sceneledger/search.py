@@ -5,6 +5,7 @@ from itertools import islice
 
 from shapely.geometry import mapping
 
+from .capture import project
 from .model import SceneError, canonical, digest_string, identifier, interval as parse_interval, number, polygon, sha, timestamp
 from .storage import connection, snapshot_manifest
 
@@ -133,6 +134,9 @@ def replay_page(db, receipt):
     }:
         raise SceneError("invalid receipt shape")
     try:
+        body = {key: value for key, value in receipt.items() if key != "sha256"}
+        if sha(canonical(body)) != receipt["sha256"]:
+            raise SceneError("receipt hash does not verify")
         query, area = search_query(**{
             "geometry": receipt["query"]["polygon"],
             **{key: receipt["query"][key] for key in ("interval", "max_cloud", "limit", "strategy")},
@@ -195,11 +199,17 @@ def item_evidence(db, snapshot, collection, item_id):
         if sha(row["content"]) != row["page"]:
             raise SceneError("raw page hash does not verify")
         try:
+            if row["offset"] < 0:
+                raise SceneError("negative feature index")
             feature = json.loads(row["content"])["features"][row["offset"]]
-            matched = sha(canonical(feature)) == row["revision"]
+            original = project(feature, row["page"], row["offset"])
             source_page = next(page["url"] for page in manifest["pages"] if page["sha256"] == row["page"])
         except (KeyError, IndexError, TypeError, StopIteration, ValueError) as error:
             raise SceneError("scene evidence locator is invalid") from error
-        if not matched:
+        if original["revision"] != row["revision"]:
             raise SceneError("raw feature revision does not verify")
-        return {"snapshot": snapshot, **public_row(row), "geometry": json.loads(row["geometry"]), "page_url": source_page}
+        if (any(original[key] != row[key] for key in ("collection", "item_id", "acquired", "cloud", "source"))
+                or canonical(original["geometry"]).decode() != row["geometry"]
+                or original["bounds"] != tuple(row[key] for key in ("west", "south", "east", "north"))):
+            raise SceneError("stored projection differs from the raw feature")
+        return {"snapshot": snapshot, **public_row(row), "geometry": original["geometry"], "page_url": source_page}

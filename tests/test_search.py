@@ -68,6 +68,26 @@ class SearchTests(unittest.TestCase):
         self.assertIn("local", diff["scope"])
         self.assertEqual(item_evidence(self.db, old, COLLECTION, "c")["revision"], second["items"][0]["revision"])
 
+    def test_receipt_verifies_canonical_json_types(self):
+        publish(self.db, *completed([scene("a")]))
+        receipt = search_scenes(self.db, REGION, INTERVAL)["receipt"]
+        with self.assertRaisesRegex(SceneError, "verify"):
+            replay_page(self.db, receipt | {"version": True})
+
+    def test_evidence_detects_projected_metadata_drift(self):
+        snapshot = publish(self.db, *completed([scene("a")]))
+        with connection(self.db, writable=True) as db, db:
+            db.execute("UPDATE revisions SET cloud = 75")
+        with self.assertRaisesRegex(SceneError, "projection"):
+            item_evidence(self.db, snapshot, COLLECTION, "a")
+
+    def test_read_rejects_manifest_changed_under_original_snapshot_id(self):
+        snapshot = publish(self.db, *completed([scene("a")]))
+        with connection(self.db, writable=True) as db, db:
+            db.execute("UPDATE snapshots SET manifest = '{}'")
+        with self.assertRaisesRegex(SceneError, "manifest"):
+            search_scenes(self.db, REGION, INTERVAL, snapshot=snapshot)
+
     def test_bad_request_and_missing_evidence(self):
         snapshot = publish(self.db, *completed([scene("a")]))
         for values in ({"max_cloud": float("nan")}, {"limit": 0}, {"limit": True}, {"snapshot": "0" * 64}):
