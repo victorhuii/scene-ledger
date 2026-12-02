@@ -56,7 +56,11 @@ def connection(path, writable=False):
     if not writable and not path.is_file():
         raise SceneError("catalog does not exist")
     if writable:
-        path.parent.mkdir(parents=True, exist_ok=True)
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        try:
+            path.touch(mode=0o600, exist_ok=False)
+        except FileExistsError:
+            pass
     with closing(sqlite3.connect(path.resolve().as_uri() + ("?mode=rwc" if writable else "?mode=ro"),
                                 uri=True, timeout=4)) as db:
         db.row_factory = sqlite3.Row

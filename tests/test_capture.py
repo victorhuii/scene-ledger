@@ -1,4 +1,5 @@
 import json
+import os
 import sqlite3
 import tempfile
 import unittest
@@ -71,6 +72,17 @@ class CaptureTests(unittest.TestCase):
         payload["numberReturned"] = True
         with self.assertRaisesRegex(SceneError, "returned scene count"):
             capture(BBOX, INTERVAL, fetch=lambda _: json.dumps(payload).encode())
+
+    def test_new_catalog_with_cursor_key_is_private(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "data" / "catalog.sqlite"
+            previous = os.umask(0o022)
+            try:
+                publish(path, *completed([scene("a")]))
+            finally:
+                os.umask(previous)
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(path.parent.stat().st_mode & 0o777, 0o700)
 
     def test_publish_is_idempotent_and_failed_write_preserves_active(self):
         with tempfile.TemporaryDirectory() as tmp:

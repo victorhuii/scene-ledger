@@ -39,7 +39,7 @@ A host accepting an MCP server map can launch the following stdio configuration 
 }
 ```
 
-No environment secrets are needed by the local service. The OS account controls access to the read-only stdio process and catalog. Historical cursor tokens are local to the catalog that issued them. Keep the SQLite database and its signing key out of public exports.
+No environment secrets are needed by the local service. The OS account controls access to the read-only stdio process and catalog. Historical cursor tokens are local to the catalog that issued them. New catalogs use owner-only permissions on POSIX systems. Existing catalogs and backups retain their permissions. For a preexisting catalog on a shared machine, restrict its dedicated data directory to the owner with `chmod 700 data` and the database with `chmod 600 data/catalog.sqlite`. Keep the SQLite database and its signing key out of public exports.
 
 ## Publish and verify
 
