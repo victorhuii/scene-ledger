@@ -93,8 +93,8 @@ def capture(bbox, date_range, page_size=20, fetch=read_page):
         if not isinstance(payload.get("features"), list) or not isinstance(payload.get("links"), list):
             raise SceneError("expected feature and link arrays")
         page_features = payload["features"]
-        if ("numberReturned" in payload and payload["numberReturned"] != len(page_features)
-                or len(page_features) > page_size):
+        returned = payload.get("numberReturned", len(page_features))
+        if isinstance(returned, bool) or returned != len(page_features) or len(page_features) > page_size:
             raise SceneError("returned scene count disagrees with the page")
         expected_count = payload.get("numberMatched")
         if expected_count is not None:

@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 from shapely.geometry import box, mapping
 
 from sceneledger.capture import COLLECTION, capture
-from sceneledger.model import SceneError
+from sceneledger.model import SceneError, timestamp
 from sceneledger.storage import connection, publish, snapshots
 
 INTERVAL = "2025-06-01T00:00:00Z/2025-07-01T00:00:00Z"
@@ -60,6 +60,17 @@ class CaptureTests(unittest.TestCase):
                     scene("a", geometry=mapping(box(10, 10, 11, 11)))):
             with self.assertRaises(SceneError):
                 completed([bad])
+
+    def test_rejects_invalid_offset_minutes_and_converts_valid_offsets(self):
+        with self.assertRaisesRegex(SceneError, "instant"):
+            timestamp("2025-06-01T12:00:00+00:60")
+        self.assertEqual(timestamp("2025-06-01T12:00:00+01:30"), "2025-06-01T10:30:00.000000Z")
+
+    def test_reported_returned_count_rejects_json_boolean(self):
+        payload = json.loads(page([scene("a")]))
+        payload["numberReturned"] = True
+        with self.assertRaisesRegex(SceneError, "returned scene count"):
+            capture(BBOX, INTERVAL, fetch=lambda _: json.dumps(payload).encode())
 
     def test_publish_is_idempotent_and_failed_write_preserves_active(self):
         with tempfile.TemporaryDirectory() as tmp:
