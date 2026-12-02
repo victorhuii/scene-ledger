@@ -8,3 +8,5 @@ SceneLedger helps Earth-observation analysts reproduce satellite scene selection
 - **Interface.** The wheel runs live local search, receipt replay, diffs and a read-only stdio MCP adapter. The hosted Cloudflare Pages walkthrough shows recorded results.
 
 [Demo](https://scene-ledger.pages.dev/) · [Desktop screenshot](screenshots/desktop.png) · [Mobile screenshot](screenshots/mobile.png) · [Benchmark](benchmark/README.md) · [Audit](../AUDIT.md)
+
+[Résumé bullets](../RESUME.md) · [Interview guide](../INTERVIEW.md)
