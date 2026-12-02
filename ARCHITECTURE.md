@@ -17,6 +17,27 @@ SQLite indexes time and footprint envelopes. Shapely performs exact intersection
 
 The offline query service backs the CLI and local read-only MCP. One page of bounded results and item evidence supports an assistant's retrieval step. The launch scope needs neither an LLM nor a raster store. Phase 3 benchmarks validate exact set and order, pruning, latency, publication isolation and recovery. Cloudflare Pages serves approved static evidence. The installed wheel retains the live engine and read-only MCP server locally. [Deployment](DEPLOYMENT.md)
 
+## Query flow and interface boundaries
+
+```mermaid
+sequenceDiagram
+    participant Host as CLI or local MCP host
+    participant Engine as SceneLedger search
+    participant DB as SQLite snapshots
+    participant Geo as Shapely
+    Host->>Engine: Polygon, acquisition interval and optional cursor
+    Engine->>DB: Resolve snapshot and filter candidate envelopes
+    DB-->>Engine: Candidate revisions in stable key order
+    Engine->>Geo: Check each footprint against query geometry
+    Geo-->>Engine: Intersection result
+    Engine-->>Host: Bounded page, cursor and receipt
+    Host->>Engine: Replay receipt or read item evidence
+    Engine->>DB: Verify page or resolve hashed provider record
+    Engine-->>Host: Verified result and provenance
+```
+
+The CLI reads a local JSON filter. The MCP adapter exposes the same search service through stdio tool calls and adds read-only manifest and item resources. MCP supplies the interface for a tool-using host. Retrieval-augmented applications can pass scene evidence to a model as external context. SceneLedger performs deterministic retrieval and provenance verification with no embedding or text generation step. [Walkthrough](WALKTHROUGH.md) · [Client setup](DEPLOYMENT.md#install-the-local-wheel)
+
 ## Capture and storage implementation
 
 `capture` accepts a bounded geographic box and closed provider date range. It follows same-origin GET pagination while checking that the request parameters remain fixed. A cap of 50 pages, 4 MiB per page, 32 MiB per capture and 5,000 unique scenes bounds the session. Conflicting repeated revisions, malformed footprints, unsupported datetime forms, pagination loops and mismatches with reported totals fail the capture before publication. The provider's time range is inclusive. Local querying uses half-open intervals.
@@ -40,3 +61,14 @@ The benchmark runs exact R-tree refinement, scan plus exact refinement, and enve
 ## Recorded browser walkthrough
 
 The browser loads a fixed projection of the original two captures. The exporter recreates the publication sequence in a temporary local database, verifies the old cursor before and after promotion, and cross-checks the continued page with the full scan. The frontend renders actual GeoJSON footprints in longitude and latitude and loads the recorded benchmark separately. Cursor tokens and raw pages stay local. [Demo reproduction](demo/README.md)
+
+## Engineering choices and open limits
+
+| Choice | Rationale |
+| --- | --- |
+| Snapshot membership in SQLite | An atomic active pointer and independent memberships preserve earlier results locally. A distributed catalog or object store would add operations before this workload demonstrates a need. |
+| R-tree with exact refinement | The R-tree prunes candidates while Shapely resolves the geometry. A full scan is a simple reference and was slightly faster on the small real audit sample. |
+| Keyset cursor and content receipt | The signed cursor preserves a local continuation. The receipt captures a portable way to verify exact content with the same underlying snapshot. |
+| Static Pages replay with a local wheel | The public browser can inspect scenes without access to raw pages, signing keys, or the database. The installed CLI and MCP server own arbitrary queries. |
+
+The audit verifies the original capture and synthetic interleaving at single-machine scale. Geographic coverage is limited to non-antimeridian planar footprints and instant acquisition times. Published capture IDs describe local observations. No remote availability or same-window upstream revision claims follow from the recorded comparison. [Independent audit](AUDIT.md) · [Measured results](docs/benchmark/README.md)

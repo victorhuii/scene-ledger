@@ -19,5 +19,5 @@
 - [x] Phase 4: demo. [Actual capture replay, benchmark and screenshots](demo/README.md).
 - [x] Phase 5: deploy. [Verified Pages deployment, offline CI and clean wheel](DEPLOYMENT.md).
 - [x] Phase 6: audit. [Independent review, fixes and reproduced results](AUDIT.md).
-- [ ] Phase 7: documentation.
+- [x] Phase 7: documentation. [Runnable walkthrough](WALKTHROUGH.md), [portfolio evidence](docs/PORTFOLIO.md), and audited figures. Verified launch, fresh captures, query continuation, receipt replay, diff, MCP, and benchmarks in a clean clone. All 21 tests passed.
 - [ ] Phase 8: interview preparation.
