@@ -1,0 +1,42 @@
+{
+  "bytes": 295225,
+  "finished_at": "2026-12-02T07:30:14.138100Z",
+  "kind": "earth-search-capture",
+  "pages": [
+    {
+      "bytes": 84203,
+      "sha256": "6d6024f1fb47366fa592ebf0449c82bd0edfad47a9c17f30e224c2c3ee9acc50",
+      "url": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-07-01T00%3A00%3A00.000000Z&limit=4"
+    },
+    {
+      "bytes": 84200,
+      "sha256": "766376ebfaac045be227cd5573d92c3ebffa54d639f5b424b7492b3796ad8be5",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-07-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4&next=2025-06-22T19%3A04%3A07.273000Z%2CS2B_10SFG_20250622_0_L2A%2Csentinel-2-l2a"
+    },
+    {
+      "bytes": 84157,
+      "sha256": "aa4ad855ab1c5d0d42e16efbecd073cc6a88239a6b09902d21a6cd9c1b14093a",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-07-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-06-17T19%3A04%3A24.834000Z%2CS2C_10SFG_20250617_0_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    },
+    {
+      "bytes": 42391,
+      "sha256": "1b4fe878a2df4d7665be6f9797ffe85d16e8f96a243e513f741e66e4b732ef8b",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-07-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-06-07T19%3A04%3A26.595000Z%2CS2C_10SFG_20250607_0_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    },
+    {
+      "bytes": 274,
+      "sha256": "d95544e3d29a42649c8720b1c25e1861fa6df94aa75758647a1161729f9bfee1",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-07-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-06-02T19%3A04%3A06.859000Z%2CS2B_10SFG_20250602_0_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    }
+  ],
+  "request": {
+    "bbox": "-121.8,37.4,-121.6,37.6",
+    "collections": "sentinel-2-l2a",
+    "datetime": "2025-06-01T00:00:00.000000Z/2025-07-01T00:00:00.000000Z",
+    "limit": "4"
+  },
+  "scenes": 14,
+  "snapshot": "fb79ef9db54d52974776155c9820a808e3b8d8dc8bfc7efbc4317416e9869326",
+  "started_at": "2026-12-02T07:30:13.339197Z",
+  "version": 1
+}

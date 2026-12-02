@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sceneledger"
+version = "0.1.0"
+description = "Offline snapshot-bound Sentinel-2 metadata search"
+requires-python = ">=3.11"
+dependencies = ["shapely==2.1.2"]
+
+[project.optional-dependencies]
+mcp = ["mcp==1.29.0"]
+
+[project.scripts]
+sceneledger = "sceneledger.__main__:main"
+
+[tool.setuptools]
+packages = ["sceneledger"]

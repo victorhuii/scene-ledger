@@ -13,7 +13,7 @@
 | 8 | Evidence-backed résumé variants and technical interview guide |
 
 - [x] Phase 0: define architecture and initialize project.
-- [ ] Phase 1: capture and storage.
+- [x] Phase 1: capture and storage.
 - [ ] Phase 2: retrieval and MCP.
 - [ ] Phase 3: evaluation.
 - [ ] Phase 4: demo.

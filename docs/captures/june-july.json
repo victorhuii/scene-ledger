@@ -1,0 +1,62 @@
+{
+  "bytes": 631861,
+  "finished_at": "2026-12-02T07:30:15.651546Z",
+  "kind": "earth-search-capture",
+  "pages": [
+    {
+      "bytes": 84190,
+      "sha256": "b868e89752b0917d01e9ec0c2d22559d1c9e638cd34059481220749fa50069eb",
+      "url": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-08-01T00%3A00%3A00.000000Z&limit=4"
+    },
+    {
+      "bytes": 84192,
+      "sha256": "4b739db9aeaabee551ba4f904cf0572d7c4ac7cffa3281c30fec47569fdc7ef2",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-08-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4&next=2025-07-27T19%3A04%3A28.300000Z%2CS2C_10SFG_20250727_0_L2A%2Csentinel-2-l2a"
+    },
+    {
+      "bytes": 84144,
+      "sha256": "9cad68cc651919a4a91ee38c32ac5610b5b45adf35f465883f13b7291e14e8f5",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-08-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-07-17T19%3A04%3A29.456000Z%2CS2C_10SFG_20250717_0_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    },
+    {
+      "bytes": 84110,
+      "sha256": "d2c5defa5ecfa82abb3acec225510c92dc5ee6437e1ffb1c6a6b7af184557c22",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-08-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-07-09T19%3A04%3A25.085000Z%2CS2A_10SFG_20250709_1_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    },
+    {
+      "bytes": 84203,
+      "sha256": "8a93e84c3f05188ecdfd6d6f7907fc2ca2d5b5f249bbaf63d0c7c4b857df7222",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-08-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-07-02T19%3A04%3A09.330000Z%2CS2B_10SFG_20250702_0_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    },
+    {
+      "bytes": 84200,
+      "sha256": "bc033169df18a56f4695c1ff9ef4adad4e89a3bbabb71829461b36e4a4f3d298",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-08-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-06-22T19%3A04%3A07.273000Z%2CS2B_10SFG_20250622_0_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    },
+    {
+      "bytes": 84157,
+      "sha256": "88965677b10f5e248f9656c4258c3dfbf250aa5cebd7af93ff7bf1d94538a562",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-08-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-06-17T19%3A04%3A24.834000Z%2CS2C_10SFG_20250617_0_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    },
+    {
+      "bytes": 42391,
+      "sha256": "27da55d8d83e2f25c6546b35581eb4920ec3115810f9800fa1f72b401b619327",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-08-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-06-07T19%3A04%3A26.595000Z%2CS2C_10SFG_20250607_0_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    },
+    {
+      "bytes": 274,
+      "sha256": "3b661f72079ca5b03874ebca414504f44d174bed245e751e35195ba8222f9fa6",
+      "url": "https://earth-search.aws.element84.com/v1/search?datetime=2025-06-01T00%3A00%3A00.000000Z%2F2025-08-01T00%3A00%3A00.000000Z&collections=sentinel-2-l2a&next=2025-06-02T19%3A04%3A06.859000Z%2CS2B_10SFG_20250602_0_L2A%2Csentinel-2-l2a&bbox=-121.8%2C37.4%2C-121.6%2C37.6&limit=4"
+    }
+  ],
+  "request": {
+    "bbox": "-121.8,37.4,-121.6,37.6",
+    "collections": "sentinel-2-l2a",
+    "datetime": "2025-06-01T00:00:00.000000Z/2025-08-01T00:00:00.000000Z",
+    "limit": "4"
+  },
+  "scenes": 30,
+  "snapshot": "b3dba963d184113bf3b80aa16d6b38aeda38352ce4a239e857023daa4eae876e",
+  "started_at": "2026-12-02T07:30:14.272009Z",
+  "version": 1
+}
