@@ -35,7 +35,7 @@ The reader verifies each stored manifest against its snapshot ID. Replay checks 
 
 ## Verification boundaries
 
-The benchmark runs exact R-tree refinement, scan plus exact refinement, and envelope-only search with the same temporal and cloud predicates and stable sort. Independent Python rectangle/polygon comparison checks ordered keys and revisions without GEOS. Hand-specified hole, edge-touch and disjoint cases cover targeted behavior outside the regular rectangular benchmark windows. Original Earth Search captures are small, so larger latency and page-isolation measurements use seeded synthetic rectangles. [Benchmark](docs/benchmark/README.md)
+The benchmark runs exact R-tree refinement, scan plus exact refinement, and envelope-only search with the same temporal and cloud predicates and stable sort. Independent Python rectangle/polygon comparison checks ordered keys and revisions without GEOS. An optional macOS CoreGraphics comparison reads raw STAC pages directly and checks all 12 real windows against the indexed results. Hand-specified hole, edge-touch and disjoint cases cover targeted behavior outside the regular rectangular benchmark windows. Original Earth Search captures are small, so larger latency and page-isolation measurements use seeded synthetic rectangles. [Benchmark](docs/benchmark/README.md)
 
 ## Recorded browser walkthrough
 
