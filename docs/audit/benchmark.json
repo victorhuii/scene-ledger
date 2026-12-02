@@ -1,0 +1,212 @@
+{
+  "corpora": [
+    {
+      "database_bytes": 1056768,
+      "kind": "real",
+      "methods": {
+        "envelope": {
+          "exact_results": 234,
+          "examined": 234,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "fresh": {
+            "p50_ms": 0.8965,
+            "p95_ms": 1.0272
+          },
+          "ordered_disagreements": 0,
+          "warm": {
+            "p50_ms": 0.2066,
+            "p95_ms": 0.3039
+          }
+        },
+        "indexed": {
+          "exact_results": 234,
+          "examined": 234,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "fresh": {
+            "p50_ms": 1.3169,
+            "p95_ms": 2.2676
+          },
+          "ordered_disagreements": 0,
+          "warm": {
+            "p50_ms": 0.7195,
+            "p95_ms": 1.3063
+          }
+        },
+        "scan": {
+          "exact_results": 234,
+          "examined": 294,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "fresh": {
+            "p50_ms": 1.5417,
+            "p95_ms": 1.7943
+          },
+          "ordered_disagreements": 0,
+          "warm": {
+            "p50_ms": 1.0243,
+            "p95_ms": 1.2076
+          }
+        }
+      },
+      "scenes": 30,
+      "snapshot": "b3dba963d184113bf3b80aa16d6b38aeda38352ce4a239e857023daa4eae876e"
+    },
+    {
+      "database_bytes": 1581056,
+      "kind": "synthetic",
+      "methods": {
+        "envelope": {
+          "exact_results": 987,
+          "examined": 987,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "fresh": {
+            "p50_ms": 1.4801,
+            "p95_ms": 3.3043
+          },
+          "ordered_disagreements": 0,
+          "warm": {
+            "p50_ms": 0.4249,
+            "p95_ms": 2.1247
+          }
+        },
+        "indexed": {
+          "exact_results": 987,
+          "examined": 987,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "fresh": {
+            "p50_ms": 2.3708,
+            "p95_ms": 12.4408
+          },
+          "ordered_disagreements": 0,
+          "warm": {
+            "p50_ms": 1.1886,
+            "p95_ms": 11.4069
+          }
+        },
+        "scan": {
+          "exact_results": 987,
+          "examined": 7860,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "fresh": {
+            "p50_ms": 22.1386,
+            "p95_ms": 34.5776
+          },
+          "ordered_disagreements": 0,
+          "warm": {
+            "p50_ms": 21.3467,
+            "p95_ms": 33.1354
+          }
+        }
+      },
+      "scenes": 1000
+    },
+    {
+      "database_bytes": 6205440,
+      "kind": "synthetic",
+      "methods": {
+        "envelope": {
+          "exact_results": 3913,
+          "examined": 3913,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "fresh": {
+            "p50_ms": 2.8178,
+            "p95_ms": 10.6484
+          },
+          "ordered_disagreements": 0,
+          "warm": {
+            "p50_ms": 1.3258,
+            "p95_ms": 9.0802
+          }
+        },
+        "indexed": {
+          "exact_results": 3913,
+          "examined": 3913,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "fresh": {
+            "p50_ms": 6.1253,
+            "p95_ms": 50.2783
+          },
+          "ordered_disagreements": 0,
+          "warm": {
+            "p50_ms": 5.0697,
+            "p95_ms": 45.9113
+          }
+        },
+        "scan": {
+          "exact_results": 3913,
+          "examined": 31440,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "fresh": {
+            "p50_ms": 90.1678,
+            "p95_ms": 138.591
+          },
+          "ordered_disagreements": 0,
+          "warm": {
+            "p50_ms": 88.7623,
+            "p95_ms": 138.8485
+          }
+        }
+      },
+      "scenes": 4000
+    }
+  ],
+  "envelope_counterexample": {
+    "envelope_false_positives": 1,
+    "expected": [
+      "touches-hole-boundary"
+    ],
+    "kind": "synthetic",
+    "results": {
+      "envelope": [
+        "inside-hole",
+        "touches-hole-boundary"
+      ],
+      "indexed": [
+        "touches-hole-boundary"
+      ],
+      "scan": [
+        "touches-hole-boundary"
+      ]
+    }
+  },
+  "environment": {
+    "cpu": null,
+    "geos": "3.13.1",
+    "machine": "arm64",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.14.2",
+    "shapely": "2.1.2",
+    "sqlite": "3.50.4"
+  },
+  "mcp": {
+    "evidence_verifies": true,
+    "protocol": "2025-11-25",
+    "replay_matches": true,
+    "search_matches": true
+  },
+  "publication": {
+    "added": 3000,
+    "after": 4000,
+    "before": 1000,
+    "duplicate_or_missing_items": 0,
+    "main_database_growth_bytes": 5541888,
+    "publish_ms": 93.0226,
+    "rollback_and_active_read_ms": 83.1318,
+    "verified_old_cursor_items": 1000
+  },
+  "workload": {
+    "fresh_connections_per_method": 12,
+    "os_page_cache_flushed": false,
+    "seed": 191,
+    "warm_repeats_per_window": 5,
+    "windows_per_corpus": 12
+  }
+}
