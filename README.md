@@ -4,6 +4,10 @@ SceneLedger records bounded Sentinel-2 catalog captures and lets an analyst repr
 
 See the [architecture](ARCHITECTURE.md), [research](RESEARCH.md) and [roadmap](ROADMAP.md).
 
+## Recorded replay
+
+Watch an old June cursor continue after June–July becomes active. Select scenes to inspect their footprints, then compare receipts and local membership. [Demo instructions](demo/README.md) · [Desktop screenshot](docs/screenshots/desktop.png) · [Mobile screenshot](docs/screenshots/mobile.png)
+
 ## Reproduce the capture
 
 ```sh

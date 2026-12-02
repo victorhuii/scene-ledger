@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SceneLedger · Satellite scene search</title>
+  <meta name="description" content="Replay a pinned Sentinel-2 metadata search and inspect scene footprints, receipts and capture differences.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="./">Scene<span>Ledger</span></a>
+      <nav aria-label="Project"><a href="#comparison">Changes</a><a href="#benchmark">Benchmark</a><a href="https://github.com/victorhuii/scene-ledger">Source</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <h1>Satellite scene search</h1>
+    <p class="intro">Replay a Sentinel‑2 search across two captures of California’s Tri‑Valley. Inspect the scene footprint and prove which snapshot supplied the result.</p>
+    <p class="note"><strong>Recorded demo</strong> · Real metadata, replayed locally before publication. Search arbitrary areas with the <a href="https://github.com/victorhuii/scene-ledger#search-and-replay">local CLI or MCP server</a>.</p>
+    <p role="status" id="loading">Loading the recorded search…</p>
+    <noscript><p>Enable JavaScript to inspect the recorded search.</p></noscript>
+    <div id="contents" hidden>
+      <section class="work" aria-labelledby="replay-title">
+        <h2 id="replay-title">Replay snapshot pagination</h2>
+        <div class="steps" aria-label="Replay steps">
+          <button type="button" data-step="0" aria-pressed="true">June · page 1</button>
+          <button type="button" data-step="1" aria-pressed="false">Publish June–July</button>
+          <button type="button" data-step="2" aria-pressed="false" disabled>Continue June · page 2</button>
+          <button type="button" data-step="3" aria-pressed="false" disabled>Open June–July · page 1</button>
+        </div>
+        <p id="step-note" role="status" class="note"></p>
+        <dl id="status" aria-label="Current and requested snapshots"></dl>
+        <div class="grid">
+          <section aria-labelledby="scene-label">
+            <h3 id="scene-label">Scenes on this page</h3>
+            <div id="items"></div>
+          </section>
+          <section class="evidence" aria-labelledby="footprint-label">
+            <h3 id="footprint-label">Footprint evidence</h3>
+            <canvas id="map" width="660" height="320" role="img" aria-label="Selected scene footprint and query area"></canvas>
+            <p class="legend"><span><i class="foot"></i>Scene footprint</span><span><i class="area"></i>Query area</span></p>
+            <p id="evidence-locator" class="note"></p>
+            <a id="stac-link" href="#">Open Earth Search item</a>
+          </section>
+        </div>
+        <details><summary>Page receipt and request filter</summary><pre id="receipt"></pre></details>
+      </section>
+      <section id="comparison" class="lower">
+        <h2>Changes between captures</h2>
+        <p id="diff"></p>
+        <p class="note">The June–July capture covers a longer period. These changes describe locally observed membership. Provider deletion cannot be inferred from local absence.</p>
+        <details><summary>Scene IDs added in the longer capture</summary><ul id="added"></ul></details>
+      </section>
+      <section id="benchmark" class="lower">
+        <h2>Recorded search benchmark</h2>
+        <p class="note">Warm p95. Each cohort ran 12 windows over five passes. The real capture and seeded synthetic corpora are reported separately.</p>
+        <div class="table"><table><thead><tr><th scope="col">Cohort</th><th scope="col">R-tree + exact</th><th scope="col">Scan + exact</th><th scope="col">Ordered disagreements</th></tr></thead><tbody id="metrics"></tbody></table></div>
+        <p id="oracle" class="note"></p>
+        <a href="https://github.com/victorhuii/scene-ledger/blob/main/docs/benchmark/README.md">Benchmark methods and results</a>
+      </section>
+    </div>
+    <footer>Contains modified Copernicus Sentinel data 2025. Catalog metadata supplied by <a href="https://github.com/Element84/earth-search">Element 84 Earth Search</a>. The canvas draws captured footprints in longitude and latitude.</footer>
+  </main>
+</body>
+</html>

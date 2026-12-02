@@ -16,7 +16,7 @@
 - [x] Phase 1: capture and storage.
 - [x] Phase 2: retrieval and MCP.
 - [x] Phase 3: evaluation.
-- [ ] Phase 4: demo.
+- [x] Phase 4: demo. [Actual capture replay, benchmark and screenshots](demo/README.md).
 - [ ] Phase 5: deploy.
 - [ ] Phase 6: audit.
 - [ ] Phase 7: documentation.

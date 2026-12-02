@@ -34,3 +34,7 @@ Cursor signatures bind the normalized query, page size, strategy, chosen snapsho
 ## Verification boundaries
 
 The benchmark runs exact R-tree refinement, scan plus exact refinement, and envelope-only search with the same temporal and cloud predicates and stable sort. Independent Python rectangle/polygon comparison checks ordered keys and revisions without GEOS. Hand-specified hole, edge-touch and disjoint cases cover targeted behavior outside the regular rectangular benchmark windows. Original Earth Search captures are small, so larger latency and page-isolation measurements use seeded synthetic rectangles. [Benchmark](docs/benchmark/README.md)
+
+## Recorded browser walkthrough
+
+The browser loads a fixed projection of the original two captures. The exporter recreates the publication sequence in a temporary local database, verifies the old cursor before and after promotion, and cross-checks the continued page with the full scan. The frontend renders actual GeoJSON footprints in longitude and latitude and loads the recorded benchmark separately. Cursor tokens and raw pages stay local. [Demo reproduction](demo/README.md)
