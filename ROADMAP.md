@@ -17,7 +17,7 @@
 - [x] Phase 2: retrieval and MCP.
 - [x] Phase 3: evaluation.
 - [x] Phase 4: demo. [Actual capture replay, benchmark and screenshots](demo/README.md).
-- [ ] Phase 5: deploy.
+- [x] Phase 5: deploy. [Verified Pages deployment, offline CI and clean wheel](DEPLOYMENT.md).
 - [ ] Phase 6: audit.
 - [ ] Phase 7: documentation.
 - [ ] Phase 8: interview preparation.

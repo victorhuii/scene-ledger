@@ -15,7 +15,7 @@ Acquisition follows only allowlisted Earth Search pagination links and caps page
 
 SQLite indexes time and footprint envelopes. Shapely performs exact intersection on candidate footprints. Use a half-open UTC interval, inclusive cloud limit, and explicit handling of unknown cloud cover. Order by acquisition time, collection and item ID. Cursor integrity and binding must prevent cross-query or cross-snapshot reuse. Receipts bind the query, results and revisions to a named snapshot. Diffs describe local membership/revision changes.
 
-The offline query service backs the CLI and local read-only MCP. One page of bounded results and item evidence supports an assistant's retrieval step. The launch scope needs neither an LLM nor a raster store. Phase 3 benchmarks validate exact set and order, pruning, latency, publication isolation and recovery. Cloudflare can serve approved static evidence while the installed engine stays local.
+The offline query service backs the CLI and local read-only MCP. One page of bounded results and item evidence supports an assistant's retrieval step. The launch scope needs neither an LLM nor a raster store. Phase 3 benchmarks validate exact set and order, pruning, latency, publication isolation and recovery. Cloudflare Pages serves approved static evidence. The installed wheel retains the live engine and read-only MCP server locally. [Deployment](DEPLOYMENT.md)
 
 ## Capture and storage implementation
 

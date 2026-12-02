@@ -6,6 +6,8 @@ See the [architecture](ARCHITECTURE.md), [research](RESEARCH.md) and [roadmap](R
 
 ## Recorded replay
 
+[Open the hosted walkthrough](https://scene-ledger.pages.dev/) · [Install and deployment](DEPLOYMENT.md)
+
 Watch an old June cursor continue after June–July becomes active. Select scenes to inspect their footprints, then compare receipts and local membership. [Demo instructions](demo/README.md) · [Desktop screenshot](docs/screenshots/desktop.png) · [Mobile screenshot](docs/screenshots/mobile.png)
 
 ## Reproduce the capture
