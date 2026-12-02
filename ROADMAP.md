@@ -14,7 +14,7 @@
 
 - [x] Phase 0: define architecture and initialize project.
 - [x] Phase 1: capture and storage.
-- [ ] Phase 2: retrieval and MCP.
+- [x] Phase 2: retrieval and MCP.
 - [ ] Phase 3: evaluation.
 - [ ] Phase 4: demo.
 - [ ] Phase 5: deploy.

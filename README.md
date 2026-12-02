@@ -19,3 +19,16 @@ python3 -m unittest discover -s tests -v
 The observed June capture held 14 scenes in 5 pages. The June–July capture held 30 scenes in 9 pages. This is a comparison of different date windows in the same area. The capture manifests preserve page hashes and times. A fresh run has new observation times and can see different upstream content. [Capture manifests](docs/captures)
 
 Contains modified Copernicus Sentinel data 2025. The captures use metadata supplied by Element 84 Earth Search and download no raster assets. Raw pages and the local catalog remain outside Git. [Earth Search](https://github.com/Element84/earth-search) · [Copernicus attribution FAQ](https://documentation.dataspace.copernicus.eu/FAQ.html)
+
+## Search and replay
+
+```sh
+python3 -m sceneledger search --filter examples/tri-valley.json --limit 4
+python3 -m sceneledger list
+python3 -m pip install -e '.[mcp]'
+python3 -m sceneledger --db data/catalog.sqlite serve
+```
+
+Use `--snapshot` to select a prior capture. Pass `next_cursor` back with the original query parameters and limit. Across new publications, a cursor continues to read the snapshot that issued it. Save the result's `receipt` object as JSON and pass it to `python3 -m sceneledger replay receipt.json`. To compare entire result sets, save a receipt from each snapshot for the same filter and run `python3 -m sceneledger diff before.json after.json`. The observed June versus June–July comparison added 16 scenes to the local result set, with zero removals and zero changed revisions.
+
+The optional MCP server exposes `search_scenes`, `replay_receipt` and `diff_results` over stdio. Read the active manifest at `scene://catalog/active`, a pinned manifest at `scene://snapshot/{snapshot}/manifest`, and item evidence at `scene://snapshot/{snapshot}/item/{collection}/{item_id}`. Evidence resolves the raw page hash and verifies the canonical revision before returning the footprint.

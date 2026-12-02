@@ -24,3 +24,9 @@ The offline query service backs the CLI and local read-only MCP. One page of bou
 The SQLite catalog deduplicates page blobs by raw SHA-256 and revisions by canonical feature SHA-256. Membership retains each scene's raw page fingerprint and zero-based feature position. A short WAL transaction writes the new snapshot, its members and the active pointer. Existing snapshots remain queryable. The manifest includes the provider request, observed time window, page URLs and hashes, total bytes and scene count. Local observation is the strongest completeness claim, because provider pages can change during a crawl.
 
 [June receipt](docs/captures/june.json) · [June–July receipt](docs/captures/june-july.json)
+
+## Exact queries and evidence
+
+The search path validates nonempty GeoJSON Polygon or MultiPolygon inputs, finite longitude/latitude bounds and the requested maximum cloud value. It applies half-open UTC time filtering and an inclusive cloud cap. Null cloud measurements pass only when no cap was supplied. R-tree intersection prunes by envelopes and Shapely then checks the true planar polygon intersection, including boundary touches. The standalone tooling also exposes the full scan and envelope-only comparison paths. None of these paths uses imagery or remote network calls.
+
+Cursor signatures bind the normalized query, page size, strategy, chosen snapshot and last returned acquisition/collection/item key. A cursor is tied to its local catalog. A receipt is portable to a catalog with the same snapshot and contains a SHA-256 of the exact page plus its boundaries. The receipt hash is re-computed by replay; it is not a digital signature. Diffs validate both receipts and compare every matched item on each snapshot for the same filter, even if the original page sizes differed. Local absence must not be presented as provider deletion.
